@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kebijakan Privasi - TIBAPP - PPK SSH</title>
+<style>
+  body { margin: 0; background: #eef1f5; font-family: "Segoe UI", Roboto, Arial, sans-serif; color: #1f2933; line-height: 1.65; }
+  .bar-unused { position: sticky; top: 0; background: #0a1b34; color: #fff; padding: 10px 16px; display: flex; gap: 12px; align-items: center; justify-content: space-between; font-size: 14px; }
+  .bar button { background: #35f0a8; color: #0a1b34; border: 0; border-radius: 6px; padding: 8px 14px; font-weight: 600; cursor: pointer; }
+  .bar button:hover { background: #5af5ba; }
+  .page { max-width: 780px; margin: 24px auto; background: #fff; padding: 40px 48px; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+  h1 { font-size: 30px; margin: 0 0 4px; color: #0a1b34; }
+  h2 { font-size: 20px; margin: 32px 0 8px; color: #0b5a66; border-bottom: 1px solid #d9e0e7; padding-bottom: 4px; }
+  p { margin: 8px 0; }
+  ul { margin: 8px 0; padding-left: 24px; }
+  li { margin: 4px 0; }
+  .meta { color: #5b6773; margin: 0 0 16px; }
+  .note { color: #5b6773; font-size: 14px; margin-top: 32px; }
+  a { color: #0b5a66; }
+  @media (max-width: 640px) { .page { margin: 0; padding: 24px 18px; border-radius: 0; } }
+  @media print { .bar { display: none; } body { background: #fff; } .page { box-shadow: none; margin: 0; } }
+</style>
+</head>
+<body>
+
+<div class="page" id="policy">
+
+<h1>Kebijakan Privasi</h1>
+<p class="meta"><strong>TIBAPP - PPK SSH</strong> &middot; Berlaku sejak: 6 Desember 2026</p>
+
+<p>TIBAPP - PPK SSH (&ldquo;aplikasi&rdquo;) adalah klien SSH untuk Android yang dikembangkan oleh Teguh Iman Bastari (&ldquo;saya&rdquo;). Kebijakan ini menjelaskan informasi apa yang ditangani aplikasi dan bagaimana caranya.</p>
+
+<h2>Ringkasan</h2>
+
+<ul>
+  <li>Host, username, password, kunci privat, pengaturan tunnel, dan isi terminal Anda tetap <strong>di perangkat Anda</strong>. Saya tidak menerimanya.</li>
+  <li>Satu-satunya yang dikirim aplikasi ke server yang saya kelola adalah <strong>pengecekan versi</strong> (nama paket aplikasi dan nomor versi yang terpasang), untuk memberi tahu bila ada pembaruan. Lihat &ldquo;Pengecekan pembaruan&rdquo; di bawah.</li>
+  <li>Aplikasi menampilkan iklan dari <strong>Google AdMob</strong>, yang dapat mengumpulkan ID iklan dan data penggunaan.</li>
+  <li>Pembelian diproses oleh <strong>Google Play</strong>. Saya tidak menerima data pembayaran Anda.</li>
+</ul>
+
+<h2>Informasi yang disimpan di perangkat Anda</h2>
+
+<p>Aplikasi menyimpan hal berikut <strong>hanya di perangkat Anda</strong>, pada penyimpanan aman berbasis Android Keystore:</p>
+
+<ul>
+  <li>Koneksi yang disimpan (nama host, port) dan folder yang Anda pakai untuk mengaturnya.</li>
+  <li>Akun user (username dan label opsional) dan, hanya jika Anda memilih menyimpannya, password login user tersebut.</li>
+  <li>File kunci privat yang Anda impor untuk suatu koneksi, termasuk kunci PuTTY .ppk, disimpan apa adanya (tetap terenkripsi bila aslinya terenkripsi).</li>
+  <li>Aturan tunnel yang Anda buat (jenis, port, dan host tujuan).</li>
+  <li>Sidik jari server SSH yang Anda percayai.</li>
+  <li>Ukuran font terminal Anda.</li>
+  <li>Status apakah Anda sudah membeli &ldquo;Premium&rdquo;.</li>
+  <li>Pilihan apakah Anda mengizinkan tangkapan layar di aplikasi.</li>
+</ul>
+
+<p>Passphrase kunci yang Anda ketik untuk membuka kunci .ppk tidak disimpan.</p>
+
+<p>Tidak satu pun informasi ini dikirim kepada saya atau ke server yang saya kelola. Menghapus aplikasi menghapus semuanya.</p>
+
+<h2>Koneksi yang Anda buat</h2>
+
+<p>Saat Anda terhubung, aplikasi membuka koneksi jaringan langsung dari perangkat Anda ke server SSH yang <strong>Anda</strong> tentukan. Apa yang Anda ketik dan apa yang dikirim server hanya lewat antara perangkat Anda dan server itu. Saya tidak punya akses. Aplikasi tidak mencatat atau mengunggah isi terminal.</p>
+
+<h2>Tunnel</h2>
+
+<p>Tab Tunnel memungkinkan Anda meneruskan port (lokal, remote, atau dinamis/SOCKS) lewat server SSH yang Anda tentukan. Lalu lintas hanya lewat antara perangkat Anda, server SSH itu, dan tujuan yang Anda atur; tidak melewati server mana pun yang saya kelola. Tunnel lokal atau dinamis membuka sebuah port di perangkat Anda yang secara bawaan hanya dapat diakses dari perangkat itu sendiri. Jika Anda mengaktifkan &ldquo;accept connections from other hosts&rdquo;, perangkat lain di jaringan Anda juga dapat mengakses port tersebut, jadi gunakan hanya di jaringan yang Anda percayai.</p>
+
+<h2>File cadangan dan impor</h2>
+
+<p>Dengan Premium Anda dapat mengekspor koneksi, folder, user, dan tunnel ke sebuah file (cadangan JSON, atau file <code>.reg</code> PuTTY) dan mengimpor file seperti itu. Anda sendiri yang memilih lokasi penyimpanan atau pembacaan file lewat pemilih file Android; aplikasi tidak mengunggahnya ke mana pun. Cadangan JSON memuat password dan kunci privat yang tersimpan hanya jika Anda mengaktifkannya, dan dalam hal itu keduanya ditulis sebagai teks biasa di dalam file, jadi simpan file di tempat yang privat dan hapus setelah dipakai.</p>
+
+<h2>Converter kunci</h2>
+
+<p>Tab Converter (fitur Premium) mengubah kunci privat atau publik antar format, misalnya PuTTY .ppk, OpenSSH, dan ssh.com. Kunci yang Anda buka atau tempel diproses <strong>hanya di perangkat Anda</strong>. Converter tidak menyimpan apa pun, dan hasilnya hanya disimpan atau disalin ke tempat yang Anda pilih. Kunci dan passphrase tidak pernah diunggah.</p>
+
+<h2>File manager</h2>
+
+<p>File manager (fitur Premium) menampilkan, mengunggah, mengunduh, mengedit, mengganti nama, dan menghapus file di server SSH milik Anda sendiri lewat SFTP, memakai data koneksi yang Anda simpan untuk koneksi itu. File berpindah langsung antara ponsel dan server Anda; saya tidak menerima file maupun namanya. Unduhan disimpan dulu di folder milik aplikasi di ponsel, lalu disalin ke tempat yang Anda pilih (folder Download, tempat aplikasi membuat folder bernama &ldquo;PPK SSH&rdquo;, atau folder apa pun yang Anda pilih lewat layar folder Android) dan dihapus dari folder aplikasi. Aplikasi tidak meminta izin penyimpanan: ia hanya dapat menulis ke folder yang Anda pilih. File yang sudah tersimpan di sana tetap ada jika aplikasi dihapus; hapus sendiri bila tidak diperlukan lagi.</p>
+
+<h2>Pengecekan pembaruan</h2>
+
+<p>Saat aplikasi dibuka, aplikasi memeriksa apakah ada versi yang lebih baru dengan mengirim permintaan ke server yang saya kelola (sshapi.tib-web.com). Permintaan itu hanya berisi nama paket aplikasi dan nomor versi yang terpasang. Seperti setiap permintaan internet, permintaan itu memperlihatkan alamat IP Anda kepada server saya dan kepada Cloudflare, layanan yang berada di depannya. Server saya tidak mencatat atau menyimpan alamat IP dan tidak mengaitkan permintaan dengan Anda (alamat hanya ditahan sebentar di memori untuk membatasi seberapa sering satu perangkat bertanya). Cloudflare memproses permintaan berdasarkan kebijakan privasinya sendiri.</p>
+
+<p>Jika ada versi yang lebih baru, aplikasi menampilkan pemberitahuan dengan tombol yang membuka halaman aplikasi di Google Play. Untuk sebagian pembaruan, pemberitahuan itu tidak punya tombol Cancel dan aplikasi meminta Anda memperbarui sebelum melanjutkan. Jika server tidak dapat dihubungi, aplikasi tetap berjalan seperti biasa.</p>
+
+<h2>Iklan</h2>
+
+<p>Aplikasi menampilkan satu iklan banner kecil di layar utama (tab Connection, User, Tunnel, dan Converter), disediakan oleh Google AdMob. AdMob dapat mengumpulkan dan memakai ID iklan Android, informasi perangkat dan aplikasi, alamat IP, dan data interaksi iklan untuk menayangkan dan mengukur iklan, serta dapat memakai cookie atau teknologi serupa.</p>
+
+<p>Jika Anda berada di Wilayah Ekonomi Eropa, Inggris, atau wilayah lain yang mewajibkannya, Anda akan diminta persetujuan sebelum iklan dipersonalisasi. Anda dapat mengubah pilihan itu nanti lewat menu aplikasi (&ldquo;Get Premium&rdquo; &rarr; &ldquo;Ad privacy settings&rdquo;).</p>
+
+<p>Nama host, username, kunci, dan isi terminal tidak diberikan kepada SDK iklan, dan iklan tidak pernah tampil di layar terminal. Jika Anda membeli &ldquo;Premium&rdquo;, SDK iklan tidak dimuat.</p>
+
+<p>Anda dapat mengatur ulang atau menolak ID iklan di pengaturan Android (Setelan &rarr; Privasi &rarr; Iklan). Pelajari lebih lanjut: <a href="https://policies.google.com/technologies/ads">Cara Google menggunakan data dalam iklan</a> dan <a href="https://policies.google.com/privacy">Kebijakan Privasi Google</a>.</p>
+
+<h2>Pembelian</h2>
+
+<p>&ldquo;Premium&rdquo; adalah pembelian dalam aplikasi satu kali yang diproses oleh Google Play. Pembelian ini menghilangkan iklan dan membuka fitur impor dan ekspor koneksi, converter kunci, dan file manager. Pembayaran sepenuhnya ditangani Google. Aplikasi hanya menanyakan kepada Google Play apakah Anda memiliki pembelian itu dan menyimpan hasilnya di perangkat Anda.</p>
+
+<h2>Izin</h2>
+
+<ul>
+  <li><strong>Internet:</strong> untuk terhubung ke server SSH, memeriksa pembaruan, dan memuat iklan.</li>
+  <li><strong>Foreground service (sinkronisasi data) dan notifikasi:</strong> untuk menjaga sesi SSH, tunnel, dan transfer file yang sedang berjalan tetap hidup saat aplikasi di latar belakang. Notifikasi hanya menampilkan jumlah koneksi aktif, tidak pernah nama host.</li>
+  <li>Pustaka iklan dan billing menambahkan izin yang mereka perlukan, seperti status jaringan, ID iklan, dan billing Google Play.</li>
+</ul>
+
+<h2>Pembagian dan penyimpanan data</h2>
+
+<p>Saya tidak menjual informasi pribadi. Saya tidak menyimpan informasi pribadi di server mana pun yang saya kelola: satu-satunya permintaan aplikasi ke server saya adalah pengecekan pembaruan di atas, dan saya tidak menyimpannya. Informasi yang diproses Google AdMob, Google Play, dan Cloudflare ditangani berdasarkan kebijakan mereka sendiri.</p>
+
+<h2>Anak-anak</h2>
+
+<p>Aplikasi tidak ditujukan untuk anak di bawah 13 tahun (atau usia minimum di negara Anda), dan saya tidak dengan sengaja mengumpulkan informasi dari anak-anak.</p>
+
+<h2>Keamanan</h2>
+
+<p>Kredensial yang tersimpan memakai enkripsi berbasis Android Keystore. Secara bawaan layar aplikasi dilindungi dari tangkapan layar dan perekaman layar; Anda dapat mematikannya sendiri lewat menu aplikasi (&ldquo;Allow screenshots&rdquo;), setelah peringatan. Tidak ada metode penyimpanan yang sepenuhnya aman; kunci perangkat Anda dan gunakan passphrase pada kunci.</p>
+
+<h2>Perubahan kebijakan</h2>
+
+<p>Saya dapat memperbarui kebijakan ini. Versi terbaru beserta tanggal berlakunya selalu ada di halaman ini.</p>
+
+<h2>Kontak</h2>
+
+<p>Teguh Iman Bastari<br>Email: <a href="mailto:the.goeh.sintz@gmail.com">the.goeh.sintz@gmail.com</a></p>
+
+<p class="note">TIBAPP - PPK SSH dapat mengimpor kunci berformat PuTTY .ppk tetapi tidak berafiliasi dengan atau didukung oleh proyek PuTTY.</p>
+
+</div>
+
+</body>
+</html>

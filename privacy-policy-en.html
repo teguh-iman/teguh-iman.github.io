@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy - TIBAPP - PPK SSH</title>
+<style>
+  body { margin: 0; background: #eef1f5; font-family: "Segoe UI", Roboto, Arial, sans-serif; color: #1f2933; line-height: 1.65; }
+  .bar-unused { position: sticky; top: 0; background: #0a1b34; color: #fff; padding: 10px 16px; display: flex; gap: 12px; align-items: center; justify-content: space-between; font-size: 14px; }
+  .bar button { background: #35f0a8; color: #0a1b34; border: 0; border-radius: 6px; padding: 8px 14px; font-weight: 600; cursor: pointer; }
+  .bar button:hover { background: #5af5ba; }
+  .page { max-width: 780px; margin: 24px auto; background: #fff; padding: 40px 48px; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+  h1 { font-size: 30px; margin: 0 0 4px; color: #0a1b34; }
+  h2 { font-size: 20px; margin: 32px 0 8px; color: #0b5a66; border-bottom: 1px solid #d9e0e7; padding-bottom: 4px; }
+  p { margin: 8px 0; }
+  ul { margin: 8px 0; padding-left: 24px; }
+  li { margin: 4px 0; }
+  .meta { color: #5b6773; margin: 0 0 16px; }
+  .note { color: #5b6773; font-size: 14px; margin-top: 32px; }
+  a { color: #0b5a66; }
+  @media (max-width: 640px) { .page { margin: 0; padding: 24px 18px; border-radius: 0; } }
+  @media print { .bar { display: none; } body { background: #fff; } .page { box-shadow: none; margin: 0; } }
+</style>
+</head>
+<body>
+
+<div class="page" id="policy">
+
+<h1>Privacy Policy</h1>
+<p class="meta"><strong>TIBAPP - PPK SSH</strong> &middot; Effective date: December 6, 2026</p>
+
+<p>TIBAPP - PPK SSH (&ldquo;the app&rdquo;) is an SSH client for Android developed by Teguh Iman Bastari (&ldquo;I&rdquo;, &ldquo;me&rdquo;). This policy explains what information the app handles and how.</p>
+
+<h2>Summary</h2>
+
+<ul>
+  <li>Your hosts, usernames, passwords, private keys, tunnel settings, and terminal content stay <strong>on your device</strong>. I do not receive them.</li>
+  <li>The only thing the app sends to a server I operate is a <strong>version check</strong> (the app&rsquo;s package name and installed version number), to tell you when an update is available. See &ldquo;Update check&rdquo; below.</li>
+  <li>The app shows ads provided by <strong>Google AdMob</strong>, which may collect an advertising ID and usage data.</li>
+  <li>Purchases are processed by <strong>Google Play</strong>. I do not receive your payment details.</li>
+</ul>
+
+<h2>Information stored on your device</h2>
+
+<p>The app stores the following <strong>only on your device</strong>, in Android Keystore-backed secure storage:</p>
+
+<ul>
+  <li>Saved connections (host name, port) and the folders you use to organise them.</li>
+  <li>User accounts (username and an optional label) and, only if you choose to save one, the login password of that user.</li>
+  <li>The private key file you import for a connection, including PuTTY .ppk keys, stored as imported (still encrypted if it was encrypted).</li>
+  <li>Tunnel rules you create (type, ports, and destination host).</li>
+  <li>Fingerprints of SSH servers you have trusted.</li>
+  <li>Your terminal font size.</li>
+  <li>Whether you have purchased &ldquo;Premium&rdquo;.</li>
+  <li>Whether you have chosen to allow screenshots in the app.</li>
+</ul>
+
+<p>Key passphrases you type to unlock a .ppk key are not stored.</p>
+
+<p>None of this information is sent to me or to any server operated by me. Uninstalling the app deletes it.</p>
+
+<h2>Connections you make</h2>
+
+<p>When you connect, the app opens a direct network connection from your device to the SSH server <strong>you</strong> specify. What you type and what the server returns goes only between your device and that server. I have no access to it. The app does not log or upload terminal content.</p>
+
+<h2>Tunnels</h2>
+
+<p>The Tunnel tab lets you forward ports (local, remote, or dynamic/SOCKS) through an SSH server you specify. Traffic passes only between your device, that SSH server, and the destination you configure; it does not go through any server operated by me. A local or dynamic tunnel opens a port on your device that, by default, can only be reached from the device itself. If you turn on &ldquo;accept connections from other hosts&rdquo;, other devices on your network can also reach that port, so use it only on networks you trust.</p>
+
+<h2>Backup and import files</h2>
+
+<p>With Premium you can export your connections, folders, users and tunnels to a file (a JSON backup, or a PuTTY <code>.reg</code> file) and import such a file. You choose where the file is saved or read from, using Android&rsquo;s own file picker; the app does not upload it anywhere. A JSON backup contains saved passwords and private keys only if you switch that on, and then they are written to the file as plain text, so keep the file somewhere private and delete it after use.</p>
+
+<h2>Key converter</h2>
+
+<p>The Converter tab (a Premium feature) converts a private or public key between formats, for example PuTTY .ppk, OpenSSH, and ssh.com. The key you open or paste is processed <strong>on your device only</strong>. The converter stores nothing, and the result is saved or copied only where you choose. Keys and passphrases are never uploaded.</p>
+
+<h2>File manager</h2>
+
+<p>The File manager (a Premium feature) lists, uploads, downloads, edits, renames and deletes files on your own SSH server over SFTP, using the connection details you saved for that connection. Files travel directly between your phone and your server; I do not receive them or their names. A download is first stored in the app&rsquo;s own folder on your phone, then copied to the place you choose (the Download folder, where the app creates a folder named &ldquo;PPK SSH&rdquo;, or any folder you pick with Android&rsquo;s folder screen) and removed from the app&rsquo;s folder. The app asks for no storage permission: it can only write to the folder you pick. Files you saved there stay there if you uninstall the app; delete them yourself when you no longer need them.</p>
+
+<h2>Update check</h2>
+
+<p>When the app starts, it checks whether a newer version is available by sending a request to a server I operate (sshapi.tib-web.com). The request contains only the app&rsquo;s package name and the installed version number. Like any internet request, it reveals your IP address to my server and to Cloudflare, the service that sits in front of it. My server does not record or store IP addresses or link the request to you (it keeps an address in memory for a short time only, to limit how often one device can ask). Cloudflare processes requests under its own privacy policy.</p>
+
+<p>If a newer version exists, the app shows a notice with a button that opens the app&rsquo;s page in Google Play. For some updates the notice has no Cancel button and the app asks you to update before you continue. If the server cannot be reached, the app simply carries on.</p>
+
+<h2>Advertising</h2>
+
+<p>The app displays a small banner ad on its main screen (the Connection, User, Tunnel and Converter tabs), provided by Google AdMob. AdMob may collect and use the Android advertising ID, device and app information, IP address, and ad interaction data to serve and measure ads, and may use cookies or similar technologies.</p>
+
+<p>If you are in the European Economic Area, the United Kingdom, or another region that requires it, you are asked for consent before ads are personalized. You can change your choice later from the app menu (&ldquo;Get Premium&rdquo; &rarr; &ldquo;Ad privacy settings&rdquo;).</p>
+
+<p>No host names, usernames, keys, or terminal content are given to the advertising SDK, and ads are never shown on the terminal screen. If you buy &ldquo;Premium&rdquo;, the advertising SDK is not loaded.</p>
+
+<p>You can reset or opt out of your advertising ID in Android settings (Settings &rarr; Privacy &rarr; Ads). Learn more: <a href="https://policies.google.com/technologies/ads">How Google uses data in advertising</a> and the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
+
+<h2>Purchases</h2>
+
+<p>&ldquo;Premium&rdquo; is a one-time in-app purchase processed by Google Play. It removes ads and unlocks importing and exporting your connections, the key converter, and the file manager. Payments are handled entirely by Google. The app only checks with Google Play whether you own the purchase and stores the result on your device.</p>
+
+<h2>Permissions</h2>
+
+<ul>
+  <li><strong>Internet:</strong> to connect to SSH servers, to check for updates, and to load ads.</li>
+  <li><strong>Foreground service (data sync) and notifications:</strong> to keep active SSH sessions, tunnels and running file transfers alive while the app is in the background. The notification only shows the number of active connections, never host names.</li>
+  <li>The advertising and billing libraries add the permissions they need, such as network state, advertising ID, and Google Play billing.</li>
+</ul>
+
+<h2>Data sharing and retention</h2>
+
+<p>I do not sell personal information. I do not store personal information on any server I operate: the only request the app makes to my server is the update check described above, and I do not keep it. Information processed by Google AdMob, Google Play, and Cloudflare is handled under their own policies.</p>
+
+<h2>Children</h2>
+
+<p>The app is not directed to children under 13 (or the minimum age in your country), and I do not knowingly collect information from children.</p>
+
+<h2>Security</h2>
+
+<p>Stored credentials use Android Keystore-backed encryption. By default the app screen is protected from screenshots and screen recording; you can turn this off yourself from the app menu (&ldquo;Allow screenshots&rdquo;), after a warning. No method of storage is perfectly secure; keep your device locked and use passphrases on your keys.</p>
+
+<h2>Changes to this policy</h2>
+
+<p>I may update this policy. The latest version and its effective date will always be on this page.</p>
+
+<h2>Contact</h2>
+
+<p>Teguh Iman Bastari<br>Email: <a href="mailto:the.goeh.sintz@gmail.com">the.goeh.sintz@gmail.com</a></p>
+
+<p class="note">TIBAPP - PPK SSH can import keys in the PuTTY .ppk format but is not affiliated with or endorsed by the PuTTY project.</p>
+
+</div>
+
+</body>
+</html>
