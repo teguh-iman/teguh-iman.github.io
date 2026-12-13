@@ -3,30 +3,381 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TIBAPP - PPK SSH</title>
+<title>TIBAPP - PPK SSH · SSH client for Android that opens .ppk keys</title>
+<meta name="description" content="SSH terminal for Android that opens .ppk private keys directly. Port forwarding, SFTP file manager and key converter. Your data stays on your phone.">
+<meta name="theme-color" content="#0a1b34">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<meta property="og:title" content="TIBAPP - PPK SSH">
+<meta property="og:description" content="SSH client for Android that opens .ppk keys directly. No conversion needed.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/icon.png">
 <style>
-  body { margin: 0; background: #eef1f5; font-family: "Segoe UI", Roboto, Arial, sans-serif; color: #1f2933; line-height: 1.65; }
-  .page { max-width: 640px; margin: 48px auto; background: #fff; padding: 36px 40px; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
-  h1 { font-size: 28px; margin: 0 0 4px; color: #0a1b34; }
-  p { margin: 10px 0; }
-  ul { padding-left: 22px; }
-  a { color: #0b5a66; }
-  .meta { color: #5b6773; }
-  @media (max-width: 640px) { .page { margin: 0; padding: 24px 18px; border-radius: 0; } }
+  :root {
+    --navy: #0a1b34;
+    --navy-2: #0d2a4a;
+    --teal: #0b5a66;
+    --mint: #35f0a8;
+    --gold: #ffd66b;
+    --ink: #1f2933;
+    --muted: #5b6773;
+    --line: #dde4ea;
+    --bg: #f5f8fa;
+    --card: #ffffff;
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  img { max-width: 100%; display: block; }
+  a { color: var(--teal); }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; border-radius: 6px; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  .skip { position: absolute; left: -999px; top: 8px; background: #fff; color: var(--navy); padding: 8px 14px; border-radius: 8px; z-index: 20; }
+  .skip:focus { left: 8px; }
+
+  /* top bar */
+  header.top { position: sticky; top: 0; z-index: 10; background: rgba(10, 27, 52, .92); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255,255,255,.08); }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 12px; color: #fff; text-decoration: none; font-weight: 700; letter-spacing: .2px; }
+  .brand img { width: 34px; height: 34px; border-radius: 8px; }
+  nav.links { display: flex; align-items: center; gap: 22px; }
+  nav.links a { color: #cfe0ee; text-decoration: none; font-size: 15px; }
+  nav.links a:hover { color: #fff; }
+  .lang { display: inline-flex; border: 1px solid rgba(255,255,255,.25); border-radius: 999px; overflow: hidden; }
+  .lang button { background: transparent; color: #cfe0ee; border: 0; padding: 6px 12px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .lang button[aria-pressed="true"] { background: var(--mint); color: var(--navy); }
+
+  /* hero */
+  .hero { background: radial-gradient(1200px 500px at 80% -10%, rgba(53,240,168,.18), transparent 60%), linear-gradient(160deg, var(--navy) 0%, var(--teal) 130%); color: #fff; overflow: hidden; }
+  .hero .wrap { display: grid; grid-template-columns: 1.15fr .85fr; gap: 40px; align-items: center; padding-top: 72px; padding-bottom: 72px; }
+  .eyebrow { display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--mint); background: rgba(53,240,168,.12); border: 1px solid rgba(53,240,168,.35); padding: 5px 12px; border-radius: 999px; }
+  h1 { font-size: clamp(34px, 5vw, 54px); line-height: 1.08; margin: 18px 0 16px; letter-spacing: -.5px; }
+  h1 em { font-style: normal; color: var(--mint); }
+  .lead { font-size: 19px; color: #d3e3ef; max-width: 540px; margin: 0 0 28px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border-radius: 12px; font-weight: 700; font-size: 16px; text-decoration: none; transition: transform .15s ease, box-shadow .15s ease, background .15s ease; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn.primary { background: var(--mint); color: var(--navy); box-shadow: 0 8px 24px rgba(53,240,168,.28); }
+  .btn.primary:hover { background: #5af5ba; }
+  .btn.ghost { color: #fff; border: 1px solid rgba(255,255,255,.35); }
+  .btn.ghost:hover { background: rgba(255,255,255,.08); }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 26px 0 0; padding: 0; list-style: none; color: #bcd3e3; font-size: 14px; }
+  .badges li::before { content: "✓"; color: var(--mint); font-weight: 700; margin-right: 7px; }
+
+  .phone { justify-self: center; width: min(300px, 78vw); border-radius: 36px; padding: 10px; background: #0b1220; border: 1px solid rgba(255,255,255,.18); box-shadow: 0 30px 70px rgba(0,0,0,.45), 0 0 0 6px rgba(255,255,255,.04); transform: rotate(2.5deg); }
+  .phone img { border-radius: 28px; width: 100%; height: auto; }
+
+  /* sections */
+  section { padding: 76px 0; }
+  .head { text-align: center; max-width: 660px; margin: 0 auto 44px; }
+  .head h2 { font-size: clamp(26px, 3.4vw, 36px); line-height: 1.2; margin: 0 0 10px; color: var(--navy); letter-spacing: -.3px; }
+  .head p { margin: 0; color: var(--muted); font-size: 17px; }
+
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 14px 34px rgba(10,27,52,.1); border-color: #c4d3de; }
+  .ico { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; background: linear-gradient(135deg, var(--navy), var(--teal)); margin-bottom: 16px; }
+  .ico svg { width: 24px; height: 24px; stroke: var(--mint); fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .card h3 { margin: 0 0 6px; font-size: 19px; color: var(--navy); }
+  .card p { margin: 0; color: var(--muted); font-size: 15.5px; }
+
+  /* screenshots */
+  .shots { background: #fff; border-block: 1px solid var(--line); }
+  .shots .row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+  figure { margin: 0; text-align: center; }
+  figure .frame { border-radius: 24px; padding: 6px; background: #0b1220; box-shadow: 0 14px 34px rgba(10,27,52,.2); }
+  figure img { border-radius: 19px; width: 100%; height: auto; }
+  figcaption { margin-top: 12px; font-size: 14.5px; color: var(--muted); }
+
+  /* privacy */
+  .privacy .box { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; background: linear-gradient(160deg, var(--navy), var(--navy-2)); color: #fff; border-radius: 24px; padding: 48px; }
+  .privacy h2 { margin: 0 0 12px; font-size: clamp(26px, 3.2vw, 34px); line-height: 1.2; }
+  .privacy p { margin: 0 0 18px; color: #cfe0ee; }
+  .privacy ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .privacy li { display: flex; gap: 12px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); border-radius: 12px; padding: 14px 16px; color: #e6f0f7; font-size: 15.5px; }
+  .privacy li::before { content: "✓"; color: var(--mint); font-weight: 800; }
+  .privacy .btn { margin-top: 4px; }
+
+  /* plans */
+  .plans { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; max-width: 800px; margin: 0 auto; }
+  .plan { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 30px; position: relative; }
+  .plan.pro { border: 2px solid var(--teal); box-shadow: 0 16px 40px rgba(11,90,102,.14); }
+  .tag { position: absolute; top: -13px; right: 22px; background: var(--gold); color: #5a3d00; font-size: 12px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; padding: 4px 12px; border-radius: 999px; }
+  .plan h3 { margin: 0; font-size: 22px; color: var(--navy); }
+  .plan .sub { margin: 2px 0 16px; color: var(--muted); font-size: 15px; }
+  .plan ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .plan li { display: flex; gap: 10px; font-size: 15.5px; }
+  .plan li::before { content: "✓"; color: var(--teal); font-weight: 800; }
+
+  /* footer */
+  footer { background: var(--navy); color: #b9cddd; padding: 44px 0 36px; }
+  footer .cols { display: flex; flex-wrap: wrap; gap: 28px 56px; justify-content: space-between; }
+  footer h4 { margin: 0 0 10px; color: #fff; font-size: 15px; }
+  footer a { color: #b9cddd; text-decoration: none; display: block; padding: 3px 0; }
+  footer a:hover { color: var(--mint); text-decoration: underline; }
+  footer .brand { margin-bottom: 8px; }
+  footer p { margin: 0; font-size: 14.5px; max-width: 360px; }
+  footer .legal { margin-top: 30px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.1); font-size: 13.5px; color: #8fa8bd; }
+
+  @media (max-width: 900px) {
+    .hero .wrap { grid-template-columns: 1fr; padding-top: 48px; padding-bottom: 56px; text-align: center; }
+    .lead { margin-inline: auto; }
+    .cta, .badges { justify-content: center; }
+    .phone { transform: none; margin-top: 8px; }
+    .grid { grid-template-columns: repeat(2, 1fr); }
+    .shots .row { grid-template-columns: repeat(4, 62%); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 14px; margin-inline: -24px; padding-inline: 24px; }
+    .shots figure { scroll-snap-align: center; }
+    .privacy .box { grid-template-columns: 1fr; padding: 32px 24px; }
+  }
+  @media (max-width: 620px) {
+    nav.links a { display: none; }
+    section { padding: 56px 0; }
+    .grid, .plans { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
 </style>
 </head>
 <body>
-<div class="page">
-  <h1>TIBAPP - PPK SSH</h1>
-  <p class="meta">SSH client for Android by Teguh Iman Bastari</p>
+<a class="skip" href="#features" data-i18n="skip">Skip to content</a>
 
-  <p>An SSH terminal for Android that can import PuTTY <code>.ppk</code> private keys (v2 and v3) as well as OpenSSH/PEM keys. It also has port forwarding (tunnels), an SFTP file manager and a key converter.</p>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/icon.png" alt="" width="34" height="34"><span>TIBAPP - PPK SSH</span></a>
+    <nav class="links" aria-label="Main">
+      <a href="#features" data-i18n="nav_features">Features</a>
+      <a href="#screens" data-i18n="nav_screens">Screenshots</a>
+      <a href="#privacy" data-i18n="nav_privacy">Privacy</a>
+      <a href="#plans" data-i18n="nav_plans">Free &amp; Premium</a>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="id" aria-pressed="false">ID</button>
+      </div>
+    </nav>
+  </div>
+</header>
 
-  <ul>
-    <li><a href="privacy-policy-en.html">Privacy Policy</a></li>
-    <li><a href="privacy-policy-id.html">Kebijakan Privasi (Bahasa Indonesia)</a></li>
-    <li>Contact: <a href="mailto:the.goeh.sintz@gmail.com">the.goeh.sintz@gmail.com</a></li>
-  </ul>
-</div>
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow" data-i18n="eyebrow">SSH client for Android</span>
+        <h1 data-i18n="h1">Open your <em>.ppk</em> keys. Straight from your phone.</h1>
+        <p class="lead" data-i18n="lead">A fast SSH terminal that reads your .ppk private keys directly. No need to convert them on a PC first. OpenSSH and PEM keys work too.</p>
+        <div class="cta">
+          <a class="btn primary" href="https://play.google.com/store/apps/details?id=com.tib.sshwithppk" data-i18n="cta_play">Get it on Google Play</a>
+          <a class="btn ghost" href="#features" data-i18n="cta_more">See what it does</a>
+        </div>
+        <ul class="badges">
+          <li data-i18n="b1">No account needed</li>
+          <li data-i18n="b2">Keys stay on your phone</li>
+          <li data-i18n="b3">Free with one small banner</li>
+        </ul>
+      </div>
+      <div class="phone">
+        <img src="assets/phone_01_connections.jpg" width="540" height="960" alt="Connections screen with folders, hosts and live session indicators" data-i18n-alt="alt1">
+      </div>
+    </div>
+  </div>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="head">
+        <h2 data-i18n="f_title">Everything you need to reach your servers</h2>
+        <p data-i18n="f_sub">Built for people who already have keys and servers, and just want them to work on a phone.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/></svg></div>
+          <h3 data-i18n="c1t">Keys, as they are</h3>
+          <p data-i18n="c1p">Import .ppk (v2 and v3) with RSA, Ed25519 and ECDSA, encrypted or not. OpenSSH and PEM keys with passphrase too. New servers are confirmed once and you are warned if a key changes.</p>
+        </article>
+        <article class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 10l3 2-3 2M12 15h5"/></svg></div>
+          <h3 data-i18n="c2t">A real terminal</h3>
+          <p data-i18n="c2p">Colours, copy and paste, text selection and pinch-to-zoom, with on-screen Ctrl, Esc, Tab and arrow keys. Reconnect with one tap.</p>
+        </article>
+        <article class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13M13 4l4 4-4 4M20 16H7M11 12l-4 4 4 4"/></svg></div>
+          <h3 data-i18n="c3t">Tunnels</h3>
+          <p data-i18n="c3p">Local, Remote and Dynamic (SOCKS5) port forwarding. They run without a terminal session and share one connection per server.</p>
+        </article>
+        <article class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg></div>
+          <h3 data-i18n="c4t">File manager <small>· Premium</small></h3>
+          <p data-i18n="c4p">Browse over SFTP, upload, download, rename, move, delete and edit. A transfer queue resumes interrupted files and asks before overwriting.</p>
+        </article>
+        <article class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg></div>
+          <h3 data-i18n="c5t">Key converter <small>· Premium</small></h3>
+          <p data-i18n="c5p">Convert between .ppk, OpenSSH, PEM and public keys. Change the passphrase or comment and see the SHA256 and MD5 fingerprints, all on the device.</p>
+        </article>
+        <article class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <h3 data-i18n="c6t">Organised and safe</h3>
+          <p data-i18n="c6p">Folders, several users per connection, and import or export as a backup. Passwords and keys live in the Android Keystore. Passphrases are never saved.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="screens" class="shots">
+    <div class="wrap">
+      <div class="head">
+        <h2 data-i18n="s_title">See it in action</h2>
+        <p data-i18n="s_sub">Clean, fast and made for a small screen.</p>
+      </div>
+      <div class="row">
+        <figure>
+          <div class="frame"><img loading="lazy" src="assets/phone_01_connections.jpg" width="540" height="960" alt="Connections organised in folders" data-i18n-alt="alt1b"></div>
+          <figcaption data-i18n="s1">Connections in folders</figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img loading="lazy" src="assets/phone_02_terminal.jpg" width="540" height="960" alt="Terminal session with the Ctrl, Esc and arrow key row" data-i18n-alt="alt2"></div>
+          <figcaption data-i18n="s2">Terminal with extra keys</figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img loading="lazy" src="assets/phone_03_tunnels.jpg" width="540" height="960" alt="Tunnel list with local, remote and dynamic rules" data-i18n-alt="alt3"></div>
+          <figcaption data-i18n="s3">Port forwarding tunnels</figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img loading="lazy" src="assets/phone_04_host_key.jpg" width="540" height="960" alt="Host key fingerprint confirmation dialog" data-i18n-alt="alt4"></div>
+          <figcaption data-i18n="s4">Host key check on first connect</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="privacy" class="privacy">
+    <div class="wrap">
+      <div class="box">
+        <div>
+          <h2 data-i18n="p_title">Your servers are your business</h2>
+          <p data-i18n="p_p">The app has no account and no analytics of your connections. Your hosts, passwords and keys stay on your phone. Its only request to my server is a version check.</p>
+          <a class="btn primary" href="privacy-policy-en.html" data-i18n="p_btn" data-href-id="privacy-policy-id.html">Read the privacy policy</a>
+        </div>
+        <ul>
+          <li data-i18n="p1">Passwords and keys are stored in the Android Keystore</li>
+          <li data-i18n="p2">Screenshots and screen recording are blocked by default</li>
+          <li data-i18n="p3">Converter and key handling run on the device, nothing is uploaded</li>
+          <li data-i18n="p4">You confirm each new server's host key before connecting</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="plans">
+    <div class="wrap">
+      <div class="head">
+        <h2 data-i18n="pl_title">Free to use. Premium when you need more.</h2>
+        <p data-i18n="pl_sub">Premium is a single one-time purchase. No subscription.</p>
+      </div>
+      <div class="plans">
+        <div class="plan">
+          <h3 data-i18n="free_t">Free</h3>
+          <p class="sub" data-i18n="free_s">With a small banner ad</p>
+          <ul>
+            <li data-i18n="fr1">.ppk, OpenSSH and PEM keys</li>
+            <li data-i18n="fr2">Terminal with reconnect</li>
+            <li data-i18n="fr3">Folders and multiple users</li>
+            <li data-i18n="fr4">Local, Remote and SOCKS5 tunnels</li>
+          </ul>
+        </div>
+        <div class="plan pro">
+          <span class="tag" data-i18n="tag">One-time</span>
+          <h3 data-i18n="pro_t">Premium</h3>
+          <p class="sub" data-i18n="pro_s">Everything in Free, plus</p>
+          <ul>
+            <li data-i18n="pr1">No ads</li>
+            <li data-i18n="pr2">SFTP file manager</li>
+            <li data-i18n="pr3">Key converter</li>
+            <li data-i18n="pr4">Import and export of connections</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="#top"><img src="assets/icon.png" alt="" width="34" height="34"><span>TIBAPP - PPK SSH</span></a>
+        <p data-i18n="foot_p">SSH client for Android that opens .ppk keys directly. Developed by Teguh Iman Bastari.</p>
+      </div>
+      <div>
+        <h4 data-i18n="foot_links">Links</h4>
+        <a href="https://play.google.com/store/apps/details?id=com.tib.sshwithppk">Google Play</a>
+        <a href="privacy-policy-en.html">Privacy Policy</a>
+        <a href="privacy-policy-id.html">Kebijakan Privasi</a>
+      </div>
+      <div>
+        <h4 data-i18n="foot_contact">Contact</h4>
+        <a href="mailto:the.goeh.sintz@gmail.com">the.goeh.sintz@gmail.com</a>
+      </div>
+    </div>
+    <div class="legal" data-i18n="legal">The app is independent and not affiliated with the authors of the .ppk file format or any other SSH software. Google Play is a trademark of Google LLC.</div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var ID = {
+    skip: 'Lewati ke konten', nav_features: 'Fitur', nav_screens: 'Tangkapan layar', nav_privacy: 'Privasi', nav_plans: 'Gratis &amp; Premium',
+    eyebrow: 'Klien SSH untuk Android',
+    h1: 'Buka kunci <em>.ppk</em> Anda. Langsung dari ponsel.',
+    lead: 'Terminal SSH yang cepat dan langsung membaca kunci privat .ppk Anda, tanpa perlu mengonversinya di PC lebih dulu. Kunci OpenSSH dan PEM juga didukung.',
+    cta_play: 'Dapatkan di Google Play', cta_more: 'Lihat fiturnya',
+    b1: 'Tanpa akun', b2: 'Kunci tetap di ponsel Anda', b3: 'Gratis dengan satu banner kecil',
+    f_title: 'Semua yang Anda butuhkan untuk menjangkau server',
+    f_sub: 'Dibuat untuk Anda yang sudah punya kunci dan server, dan ingin semuanya berjalan di ponsel.',
+    c1t: 'Kunci apa adanya', c1p: 'Impor .ppk (v2 dan v3) berisi RSA, Ed25519 dan ECDSA, terenkripsi maupun tidak. Kunci OpenSSH dan PEM dengan passphrase juga bisa. Server baru dikonfirmasi sekali, dan Anda diperingatkan bila kuncinya berubah.',
+    c2t: 'Terminal sungguhan', c2p: 'Warna, salin dan tempel, seleksi teks dan cubit untuk zoom, dengan tombol Ctrl, Esc, Tab dan panah di layar. Sambung ulang dengan satu ketukan.',
+    c3t: 'Tunnel', c3p: 'Port forwarding Local, Remote dan Dynamic (SOCKS5). Berjalan tanpa sesi terminal dan berbagi satu koneksi per server.',
+    c4t: 'Manajer file <small>· Premium</small>', c4p: 'Jelajahi lewat SFTP, unggah, unduh, ganti nama, pindah, hapus dan edit. Antrean transfer melanjutkan file yang terputus dan bertanya sebelum menimpa.',
+    c5t: 'Konverter kunci <small>· Premium</small>', c5p: 'Konversi antara .ppk, OpenSSH, PEM dan kunci publik. Ubah passphrase atau komentar dan lihat sidik jari SHA256 dan MD5, semuanya di perangkat.',
+    c6t: 'Rapi dan aman', c6p: 'Folder, beberapa user per koneksi, serta impor atau ekspor sebagai cadangan. Password dan kunci disimpan di Android Keystore. Passphrase tidak pernah disimpan.',
+    s_title: 'Lihat cara kerjanya', s_sub: 'Bersih, cepat, dan dibuat untuk layar kecil.',
+    s1: 'Koneksi dalam folder', s2: 'Terminal dengan tombol tambahan', s3: 'Tunnel port forwarding', s4: 'Pengecekan kunci host saat pertama tersambung',
+    alt1: 'Layar koneksi dengan folder, host dan indikator sesi aktif', alt1b: 'Koneksi tersusun dalam folder', alt2: 'Sesi terminal dengan baris tombol Ctrl, Esc dan panah', alt3: 'Daftar tunnel dengan aturan local, remote dan dynamic', alt4: 'Dialog konfirmasi sidik jari kunci host',
+    p_title: 'Server Anda urusan Anda',
+    p_p: 'Aplikasi ini tanpa akun dan tanpa analitik atas koneksi Anda. Host, password dan kunci tetap di ponsel Anda. Satu-satunya permintaan ke server saya adalah pengecekan versi.',
+    p_btn: 'Baca kebijakan privasi',
+    p1: 'Password dan kunci disimpan di Android Keystore', p2: 'Tangkapan layar dan rekaman layar diblokir secara default', p3: 'Konverter dan pengolahan kunci berjalan di perangkat, tidak ada yang diunggah', p4: 'Anda mengonfirmasi kunci host setiap server baru sebelum tersambung',
+    pl_title: 'Gratis dipakai. Premium bila perlu lebih.', pl_sub: 'Premium adalah sekali beli. Tanpa langganan.',
+    free_t: 'Gratis', free_s: 'Dengan satu iklan banner kecil',
+    fr1: 'Kunci .ppk, OpenSSH dan PEM', fr2: 'Terminal dengan sambung ulang', fr3: 'Folder dan banyak user', fr4: 'Tunnel Local, Remote dan SOCKS5',
+    tag: 'Sekali beli', pro_t: 'Premium', pro_s: 'Semua di Gratis, ditambah',
+    pr1: 'Tanpa iklan', pr2: 'Manajer file SFTP', pr3: 'Konverter kunci', pr4: 'Impor dan ekspor koneksi',
+    foot_p: 'Klien SSH untuk Android yang langsung membuka kunci .ppk. Dikembangkan oleh Teguh Iman Bastari.',
+    foot_links: 'Tautan', foot_contact: 'Kontak',
+    legal: 'Aplikasi ini independen dan tidak berafiliasi dengan pembuat format file .ppk maupun perangkat lunak SSH lainnya. Google Play adalah merek dagang Google LLC.'
+  };
+  var nodes = document.querySelectorAll('[data-i18n]');
+  var altNodes = document.querySelectorAll('[data-i18n-alt]');
+  var EN = {}, ENALT = {};
+  nodes.forEach(function (n) { EN[n.getAttribute('data-i18n')] = n.innerHTML; });
+  altNodes.forEach(function (n) { ENALT[n.getAttribute('data-i18n-alt')] = n.getAttribute('alt'); });
+  var policy = document.querySelector('[data-href-id]');
+  var policyEn = policy.getAttribute('href');
+
+  function apply(lang) {
+    var d = lang === 'id' ? ID : EN, da = lang === 'id' ? ID : ENALT;
+    nodes.forEach(function (n) { var k = n.getAttribute('data-i18n'); if (d[k] !== undefined) n.innerHTML = d[k]; });
+    altNodes.forEach(function (n) { var k = n.getAttribute('data-i18n-alt'); if (da[k] !== undefined) n.setAttribute('alt', da[k]); });
+    policy.setAttribute('href', lang === 'id' ? policy.getAttribute('data-href-id') : policyEn);
+    document.documentElement.lang = lang;
+    document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-lang') === lang ? 'true' : 'false'); });
+    try { localStorage.setItem('lang', lang); } catch (e) {}
+  }
+  document.querySelectorAll('.lang button').forEach(function (b) {
+    b.addEventListener('click', function () { apply(b.getAttribute('data-lang')); });
+  });
+  var saved = null;
+  try { saved = localStorage.getItem('lang'); } catch (e) {}
+  var start = saved || ((navigator.language || 'en').toLowerCase().indexOf('id') === 0 ? 'id' : 'en');
+  if (start === 'id') apply('id');
+})();
+</script>
 </body>
 </html>
